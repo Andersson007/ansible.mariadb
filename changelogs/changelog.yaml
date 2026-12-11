@@ -52,3 +52,48 @@ releases:
     - mariadb-user-missing-password-lifetime.yaml
     - mask-passwords-in-return-values.yaml
     release_date: '2026-11-13'
+  6.1.0:
+    changes:
+      bugfixes:
+      - mariadb_db - dotted database identifiers failed with a syntax error. Fix now
+        uses backtick quoting for database identifiers instead of quote_identifier
+        (https://github.com/ansible-collections/ansible.mariadb/pull/30)
+      - mariadb_role - fix ``unable to parse the MySQL grant string`` error when the
+        role has another role granted to it, for example ``GRANT `role1` TO `role2```.
+        Such grants are now ignored when reading the role's privileges, the same way
+        as for users (https://github.com/ansible-collections/ansible.mariadb/issues/16).
+      - mariadb_role - use the same corrected ``priv`` type check message.
+      - mariadb_user - avoid a false-positive ``unidiomatic-typecheck`` sanity error
+        in the ``priv`` type check message.
+      deprecated_features:
+      - mariadb_password_policy - the module is deprecated and will be removed in
+        collection version 8.0.0. Use ``mariadb_variables`` or ``mariadb_query`` instead.
+      - mariadb_user - deprecate the MySQL-only ``attributes`` option and ``attributes``
+        return value; they will be removed in ansible.mariadb 8.0.0. MariaDB does
+        not support user attributes; non-empty ``attributes`` values are ignored with
+        a warning.
+      - mariadb_variables - the ``mode`` parameter is ignored and deprecated; it will
+        be removed in collection version 8.0.0.
+      minor_changes:
+      - mariadb_role - remove the MySQL-only ``set_default_role_all`` option, which
+        was silently ignored for MariaDB.
+      - mariadb_variables - removed the MySQL-only ``persist`` and ``persist_only``
+        functionality, including ``mysqld-auto.cnf`` handling. Use a custom role to
+        manage server settings to persist changes.
+      release_summary: 'This is a minor release of the ``ansible.mariadb`` collection.
+
+        This changelog contains all changes to the modules and plugins in this collection
+
+        that have been made after the previous release.'
+    fragments:
+    - 16-mariadb-role-granted-roles.yaml
+    - 6.1.0.yml
+    - ci-shared-changelog-workflow.yml
+    - dict-cursor-standardization.yaml
+    - mariadb-db-dotted-identifiers.yaml
+    - mariadb-password-policy-deprecation.yaml
+    - mariadb-role-mariadb-only.yml
+    - mariadb-user-deprecate-attributes.yaml
+    - mariadb-user-role-invalid-priv-type.yaml
+    - mariadb-variables-drop-mysql-support.yaml
+    release_date: '2026-12-11'

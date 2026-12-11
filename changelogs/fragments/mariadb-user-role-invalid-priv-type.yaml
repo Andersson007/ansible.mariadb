@@ -1,4 +1,0 @@
----
-bugfixes:
-  - mariadb_user - avoid a false-positive ``unidiomatic-typecheck`` sanity error in the ``priv`` type check message.
-  - mariadb_role - use the same corrected ``priv`` type check message.
